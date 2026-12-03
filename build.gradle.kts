@@ -99,7 +99,7 @@ dependencies {
 	//implementation("io.quarkiverse.azureservices:quarkus-azure-storage-blob")
 
 	//mcp
-	//implementation("io.quarkiverse.mcp:quarkus-mcp-server-http") //https://docs.quarkiverse.io/quarkus-mcp-server/dev/guides-implementing-tools.html
+	implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:3.0.0.Alpha1")
 
 	//sbom
 	implementation("io.quarkus:quarkus-cyclonedx")
