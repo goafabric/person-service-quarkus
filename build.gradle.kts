@@ -12,7 +12,7 @@ plugins {
 	jacoco
 	id("io.quarkus") version "3.40.1.2"
 	id("net.researchgate.release") version "3.2.0"
-	id("org.sonarqube") version "7.5.0.8588"
+	id("org.sonarqube") version "7.6.0.18749"
 
 	kotlin("jvm") version "2.4.21"
 	kotlin("plugin.jpa") version "2.4.21"
@@ -29,7 +29,7 @@ dependencies {
 		annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
 		implementation("org.mapstruct:mapstruct:1.6.3")
 		implementation("io.quarkiverse.azureservices:quarkus-azure-storage-blob:1.2.5")
-		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:2.0.4")
+		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:2.1.0")
 
 		kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
