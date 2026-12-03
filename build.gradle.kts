@@ -10,7 +10,7 @@ val dockerRegistry = "goafabric"
 plugins {
 	java
 	jacoco
-	id("io.quarkus") version "3.40.1.2"
+	id("io.quarkus") version "4.0.1"
 	id("net.researchgate.release") version "3.2.0"
 	id("org.sonarqube") version "7.6.0.18749"
 
@@ -18,6 +18,14 @@ plugins {
 	kotlin("plugin.jpa") version "2.4.21"
 	kotlin("plugin.allopen") version "2.4.21"
 	kotlin("kapt") version "2.4.21"
+}
+
+// AArch64 native-image workaround: with Mandrel 25.0.x the single callsite inliner (enabled by default since Quarkus 4.0)
+// can inline call chains that make a method overflow the 1 MiB reach of AArch64's ADR jump table, failing the build with
+// "Immediate has to be 21bit signed number. Got value ..." (https://github.com/quarkusio/quarkus/issues/57390).
+// The fix (graalvm/graalvm-community-jdk25u#163) is not released in the builder images yet, so disable the inliner on AArch64.
+if (System.getProperty("os.arch").equals("aarch64") && System.getProperty("quarkus.native.additional-build-args-append") == null) {
+	System.setProperty("quarkus.native.additional-build-args-append", "-H:-AOTSingleCallsiteInline")
 }
 
 repositories {
@@ -29,7 +37,7 @@ dependencies {
 		annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
 		implementation("org.mapstruct:mapstruct:1.6.3")
 		implementation("io.quarkiverse.azureservices:quarkus-azure-storage-blob:1.2.5")
-		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:2.1.0")
+		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http::3.0.0.Alpha1")
 
 		kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
@@ -38,8 +46,8 @@ dependencies {
 		testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
 	}
 
-	kapt(enforcedPlatform("io.quarkus:quarkus-bom:3.40.1.2"))
-	implementation(enforcedPlatform("io.quarkus:quarkus-bom:3.40.1.2"))
+	kapt(enforcedPlatform("io.quarkus:quarkus-bom:4.0.1"))
+	implementation(enforcedPlatform("io.quarkus:quarkus-bom:4.0.1"))
 }
 dependencies {
 	//web
@@ -81,17 +89,17 @@ dependencies {
 
 	//kotlin
 	implementation("io.quarkus:quarkus-kotlin")
-	implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+	implementation("tools.jackson.module:jackson-module-kotlin")
 
 	//kafka
 	implementation("io.quarkus:quarkus-messaging-kafka")
 	implementation("io.smallrye.reactive:smallrye-reactive-messaging-kafka")
 
 	//blob
-	implementation("io.quarkiverse.azureservices:quarkus-azure-storage-blob")
+	//implementation("io.quarkiverse.azureservices:quarkus-azure-storage-blob")
 
 	//mcp
-	implementation("io.quarkiverse.mcp:quarkus-mcp-server-http") //https://docs.quarkiverse.io/quarkus-mcp-server/dev/guides-implementing-tools.html
+	implementation("io.quarkiverse.mcp:quarkus-mcp-server-http")
 
 	//sbom
 	implementation("io.quarkus:quarkus-cyclonedx")
