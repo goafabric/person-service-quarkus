@@ -37,7 +37,7 @@ dependencies {
 		annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
 		implementation("org.mapstruct:mapstruct:1.6.3")
 		implementation("io.quarkiverse.azureservices:quarkus-azure-storage-blob:1.2.5")
-		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:2.1.0")
+		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http::3.0.0.Alpha1")
 
 		kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
@@ -99,7 +99,7 @@ dependencies {
 	//implementation("io.quarkiverse.azureservices:quarkus-azure-storage-blob")
 
 	//mcp
-	implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:3.0.0.Alpha1")
+	implementation("io.quarkiverse.mcp:quarkus-mcp-server-http")
 
 	//sbom
 	implementation("io.quarkus:quarkus-cyclonedx")
